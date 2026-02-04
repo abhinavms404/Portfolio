@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIDDEN_ROOM</title>
+    <style>
+        :root {
+            --haunted-red: #4a0000;
+            --ghost-white: rgba(255, 255, 255, 0.6);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: var(--ghost-white);
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: crosshair;
+        }
+
+        /* Flickering Atmosphere */
+        .ambient-flicker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 0, 0, 0.05);
+            z-index: 10;
+            pointer-events: none;
+            animation: flicker 4s infinite;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            18%,
+            22%,
+            25%,
+            53%,
+            57%,
+            100% {
+                opacity: 1;
+            }
+
+            20%,
+            24%,
+            55%,
+            56% {
+                opacity: 0;
+            }
+        }
+
+        /* Ghostly Text */
+        .haunted-text {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            animation: float 6s ease-in-out infinite, ghost-vanish 10s infinite;
+            text-align: center;
+            opacity: 0.1;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes ghost-vanish {
+
+            0%,
+            80% {
+                opacity: 0.1;
+                filter: blur(0);
+            }
+
+            85% {
+                opacity: 0.4;
+                filter: blur(5px);
+            }
+
+            90% {
+                opacity: 0.05;
+                filter: blur(10px);
+            }
+
+            100% {
+                opacity: 0.1;
+                filter: blur(0);
+            }
+        }
+
+        /* The Door/Return Icon */
+        .door {
+            margin-top: 100px;
+            font-size: 1.2rem;
+            color: #333;
+            text-decoration: none;
+            border: 1px solid #222;
+            padding: 10px 30px;
+            transition: all 1s;
+            opacity: 0.3;
+        }
+
+        .door:hover {
+            opacity: 1;
+            color: #fff;
+            background: var(--haunted-red);
+            border-color: #900;
+            box-shadow: 0 0 50px #4a0000;
+        }
+
+        /* Whispers/Dust Particles */
+        #dust-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .blood-drip {
+            position: fixed;
+            top: -100px;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #4a0000);
+            animation: drip 12s infinite;
+        }
+
+        @keyframes drip {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(120vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient-flicker"></div>
+    <canvas id="dust-canvas"></canvas>
+
+    <div class="haunted-text">YOU SHOULDN'T BE HERE</div>
+    <div class="haunted-text" style="font-size: 1rem; margin-top: 20px; letter-spacing: 5px; opacity: 0.05;">SOME DOORS
+        SHOULD REMAIN CLOSED</div>
+
+    <a href="matrix.html" class="door">LEAVE_NOW</a>
+
+    <script>
+        const canvas = document.getElementById('dust-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                size: Math.random() * 2
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Random blood drips
+        setInterval(() => {
+            const drip = document.createElement('div');
+            drip.className = 'blood-drip';
+            drip.style.left = Math.random() * 100 + 'vw';
+            drip.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(drip);
+            setTimeout(() => drip.remove(), 10000);
+        }, 3000);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+
+</html>
