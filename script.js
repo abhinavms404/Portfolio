@@ -124,12 +124,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Add welcome message back
                 const welcome = document.createElement('div');
                 welcome.className = 'welcome-msg';
-                welcome.innerHTML = `<p>Welcome to Abhinav's Terminal v1.0.</p><p>Type '<span class="cmd">help</span>' to see available commands.</p>`;
+                welcome.innerHTML = `<p>Welcome to Terminal</p><p>Type '<span class="cmd">help</span>' to see available commands.</p>`;
                 terminalBody.insertBefore(welcome, terminalBody.firstChild);
             } else {
                 // Append history
                 const historyLine = document.createElement('div');
-                historyLine.innerHTML = `<span class="prompt"><span class="prompt-user">Matrix</span>@<span class="prompt-host">abhinav-tp</span>:~$</span> ${terminalInput.value}`;
+                historyLine.innerHTML = `<span class="prompt"><span class="prompt-user">Matrix</span>@<span class="prompt-host">Abhinav</span> :~$</span> ${terminalInput.value}`;
 
                 const outputDiv = document.createElement('div');
                 outputDiv.innerHTML = response;
